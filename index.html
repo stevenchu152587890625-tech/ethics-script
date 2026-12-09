@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1117" id="meta-theme-color" />
+  <title>簡報逐字稿｜投影片 7–11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-size: 20px;
+      --bg: #0d1117;
+      --bg-elevated: #161b22;
+      --bg-card: #181f29;
+      --bg-pill: #212836;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f0f4f8;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-1: #f59e0b;
+      --accent-1-bg: rgba(245, 158, 11, 0.14);
+      --accent-1-border: rgba(245, 158, 11, 0.35);
+      --accent-2: #38bdf8;
+      --accent-2-bg: rgba(56, 189, 248, 0.14);
+      --accent-2-border: rgba(56, 189, 248, 0.35);
+      --accent-ethics: #a78bfa;
+      --accent-ethics-bg: rgba(167, 139, 250, 0.14);
+      --accent-ethics-border: rgba(167, 139, 250, 0.35);
+      --handoff: #34d399;
+      --handoff-bg: rgba(52, 211, 153, 0.14);
+      --handoff-border: rgba(52, 211, 153, 0.4);
+      --kw-bg: rgba(250, 204, 21, 0.18);
+      --kw-text: #fde047;
+      --kw2-bg: rgba(56, 189, 248, 0.18);
+      --kw2-text: #7dd3fc;
+      --kw3-bg: rgba(196, 181, 253, 0.18);
+      --kw3-text: #ddd6fe;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f7f9;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-pill: #eef1f5;
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent-1: #b45309;
+      --accent-1-bg: rgba(245, 158, 11, 0.14);
+      --accent-1-border: rgba(180, 83, 9, 0.3);
+      --accent-2: #0369a1;
+      --accent-2-bg: rgba(14, 165, 233, 0.12);
+      --accent-2-border: rgba(3, 105, 161, 0.28);
+      --accent-ethics: #6d28d9;
+      --accent-ethics-bg: rgba(139, 92, 246, 0.12);
+      --accent-ethics-border: rgba(109, 40, 217, 0.28);
+      --handoff: #047857;
+      --handoff-bg: rgba(16, 185, 129, 0.12);
+      --handoff-border: rgba(4, 120, 87, 0.32);
+      --kw-bg: rgba(245, 158, 11, 0.18);
+      --kw-text: #92400e;
+      --kw2-bg: rgba(14, 165, 233, 0.16);
+      --kw2-text: #075985;
+      --kw3-bg: rgba(139, 92, 246, 0.15);
+      --kw3-text: #5b21b6;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-ethics));
+      transition: width 0.25s ease;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    }
+
+    .topbar-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-pill);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text);
+      height: 34px;
+      min-width: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.active {
+      background: var(--accent-2-bg);
+      border-color: var(--accent-2-border);
+      color: var(--accent-2);
+    }
+
+    /* Slide jump pills */
+    .slide-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .nav-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text-muted);
+      height: 36px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill.active[data-group="1"] {
+      background: var(--accent-1-bg);
+      border-color: var(--accent-1-border);
+      color: var(--accent-1);
+    }
+
+    .nav-pill.active[data-group="2"] {
+      background: var(--accent-2-bg);
+      border-color: var(--accent-2-border);
+      color: var(--accent-2);
+    }
+
+    .nav-pill.active[data-group="3"] {
+      background: var(--accent-ethics-bg);
+      border-color: var(--accent-ethics-border);
+      color: var(--accent-ethics);
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Focus mode hides non-active cards */
+    body.focus-mode .slide-card {
+      display: none;
+    }
+
+    body.focus-mode .slide-card.is-current {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Slide Card */
+    .slide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 118px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .slide-card[data-group="1"]::before {
+      background: var(--accent-1);
+    }
+
+    .slide-card[data-group="2"]::before {
+      background: var(--accent-2);
+    }
+
+    .slide-card[data-group="3"]::before {
+      background: var(--accent-ethics);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .slide-num {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .slide-card[data-group="1"] .slide-num {
+      background: var(--accent-1-bg);
+      color: var(--accent-1);
+      border: 1px solid var(--accent-1-border);
+    }
+
+    .slide-card[data-group="2"] .slide-num {
+      background: var(--accent-2-bg);
+      color: var(--accent-2);
+      border: 1px solid var(--accent-2-border);
+    }
+
+    .slide-card[data-group="3"] .slide-num {
+      background: var(--accent-ethics-bg);
+      color: var(--accent-ethics);
+      border: 1px solid var(--accent-ethics-border);
+    }
+
+    .topic-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-pill);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .slide-title {
+      margin: 0 0 14px;
+      font-size: calc(var(--font-size) * 1.05);
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 0 16px;
+    }
+
+    .script-body {
+      margin: 0;
+      font-size: var(--font-size);
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      font-weight: 400;
+      word-break: break-word;
+    }
+
+    .script-body p {
+      margin: 0 0 12px;
+    }
+
+    .script-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Keyword highlights */
+    .kw {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      background: var(--kw-bg);
+      color: var(--kw-text);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .kw-blue {
+      background: var(--kw2-bg);
+      color: var(--kw2-text);
+    }
+
+    .kw-purple {
+      background: var(--kw3-bg);
+      color: var(--kw3-text);
+    }
+
+    /* Ethics checklist inside Slide 11 */
+    .ethics-list {
+      list-style: none;
+      margin: 12px 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ethics-item {
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-ethics);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: var(--font-size);
+      line-height: 1.75;
+    }
+
+    .handoff-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--handoff-bg);
+      border: 1px solid var(--handoff-border);
+      color: var(--handoff);
+      font-size: calc(var(--font-size) * 0.95);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .handoff-label {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.9;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--handoff-border);
+      white-space: nowrap;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text);
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .mode-btn {
+      flex: 1.15;
+      background: var(--accent-2-bg);
+      border-color: var(--accent-2-border);
+      color: var(--accent-2);
+    }
+
+    .status-toast {
+      position: fixed;
+      bottom: calc(76px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-title">簡報逐字稿</span>
+          <span class="brand-sub">P7 – P11</span>
+        </div>
+        <div class="controls">
+          <button class="icon-btn" id="btn-font-dec" type="button" aria-label="縮小字體">A-</button>
+          <button class="icon-btn" id="btn-font-inc" type="button" aria-label="放大字體">A+</button>
+          <button class="icon-btn" id="btn-wake" type="button" aria-label="保持螢幕常亮" title="保持螢幕常亮">常亮</button>
+          <button class="icon-btn" id="btn-theme" type="button" aria-label="切換深淺色">☀️</button>
+        </div>
+      </div>
+
+      <nav class="slide-nav" aria-label="投影片快速切換">
+        <button class="nav-pill active" type="button" data-index="0" data-group="1">P7</button>
+        <button class="nav-pill" type="button" data-index="1" data-group="1">P8</button>
+        <button class="nav-pill" type="button" data-index="2" data-group="2">P9</button>
+        <button class="nav-pill" type="button" data-index="3" data-group="2">P10</button>
+        <button class="nav-pill" type="button" data-index="4" data-group="3">P11</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="slides-container">
+    <!-- Slide 7 -->
+    <article class="slide-card is-current" id="slide-7" data-index="0" data-group="1">
+      <div class="card-meta">
+        <div class="badges">
+          <span class="slide-num">投影片 7</span>
+          <span class="topic-tag">議題① 電影</span>
+        </div>
+      </div>
+      <h2 class="slide-title">停電時，門反而開了</h2>
+      <div class="divider"></div>
+      <div class="script-body">
+        <p>第一個議題看設計失誤。電影一斷電，圍欄反而打開，完全違反 <span class="kw">Fail-safe（失效安全）</span>，不像電梯斷電會自動夾緊；加上全園共用一套系統，產生 <span class="kw">單點故障</span>，一壞全壞。</p>
+      </div>
+    </article>
+
+    <!-- Slide 8 -->
+    <article class="slide-card" id="slide-8" data-index="1" data-group="1">
+      <div class="card-meta">
+        <div class="badges">
+          <span class="slide-num">投影片 8</span>
+          <span class="topic-tag">議題① 現實對照</span>
+        </div>
+      </div>
+      <h2 class="slide-title">CrowdStrike 全球當機</h2>
+      <div class="divider"></div>
+      <div class="script-body">
+        <p>現實對照是 <span class="kw">2024 年 CrowdStrike</span> 更新出包，驗證器有 bug 卻通過檢查，害全球 <span class="kw">850 萬台</span> Windows 電腦藍屏，機場、銀行、醫院停擺。</p>
+        <p>這就是驗證器的 <span class="kw">單點故障</span>，以及缺乏 <span class="kw">Fail-safe</span> 機制。</p>
+      </div>
+    </article>
+
+    <!-- Slide 9 -->
+    <article class="slide-card" id="slide-9" data-index="2" data-group="2">
+      <div class="card-meta">
+        <div class="badges">
+          <span class="slide-num">投影片 9</span>
+          <span class="topic-tag">議題② 電影</span>
+        </div>
+      </div>
+      <h2 class="slide-title">被收買的工程師</h2>
+      <div class="divider"></div>
+      <div class="script-body">
+        <p>第二個議題轉到人為問題。工程師 <span class="kw kw-blue">Nedry</span> 被收買偷胚胎、關掉保全。</p>
+        <p>這暴露三個問題：<span class="kw kw-blue">利益衝突</span>、<span class="kw kw-blue">內部威脅</span>，以及系統只有他懂的 <span class="kw kw-blue">知識壟斷</span>。</p>
+      </div>
+    </article>
+
+    <!-- Slide 10 -->
+    <article class="slide-card" id="slide-10" data-index="3" data-group="2">
+      <div class="card-meta">
+        <div class="badges">
+          <span class="slide-num">投影片 10</span>
+          <span class="topic-tag">議題② 現實對照</span>
+        </div>
+      </div>
+      <h2 class="slide-title">台積電 2 奈米竊密案</h2>
+      <div class="divider"></div>
+      <div class="script-body">
+        <p>現實中就是今年的 <span class="kw kw-blue">台積電 2 奈米竊密案</span>。工程師跳槽東京威力後，找前同事借帳號翻拍製程資料，最終依<span class="kw kw-blue">《國安法》判刑 10 年、罰 1.5 億</span>。</p>
+        <p>這同樣是 <span class="kw kw-blue">利益衝突</span> 與 <span class="kw kw-blue">內部威脅</span>。</p>
+      </div>
+    </article>
+
+    <!-- Slide 11 -->
+    <article class="slide-card" id="slide-11" data-index="4" data-group="3">
+      <div class="card-meta">
+        <div class="badges">
+          <span class="slide-num">投影片 11</span>
+          <span class="topic-tag">議題② 倫理檢驗</span>
+        </div>
+      </div>
+      <h2 class="slide-title">用三把尺檢驗竊密行為</h2>
+      <div class="divider"></div>
+      <div class="script-body">
+        <p>用三把尺檢驗這起竊密案：</p>
+        <ul class="ethics-list">
+          <li class="ethics-item"><span class="kw kw-purple">效益論</span>，只利己、卻損及公司與國安，不正當；</li>
+          <li class="ethics-item"><span class="kw kw-purple">義務論</span>，違反保密與守法義務，不正當；</li>
+          <li class="ethics-item"><span class="kw kw-purple">德行論</span>，有誠信的工程師不會出賣技術，不正當。</li>
+        </ul>
+        <p>三把尺結論一致，完全沒有模糊空間。</p>
+        <div class="handoff-box">
+          <span>接下來交給景閎。</span>
+          <span class="handoff-label">交棒提示</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-inner">
+      <button class="nav-btn" id="btn-prev" type="button">← 上一頁</button>
+      <button class="nav-btn mode-btn" id="btn-mode" type="button">單頁專注</button>
+      <button class="nav-btn" id="btn-next" type="button">下一頁 →</button>
+    </div>
+  </footer>
+
+  <div class="status-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const cards = Array.from(document.querySelectorAll(".slide-card"));
+      const pills = Array.from(document.querySelectorAll(".nav-pill"));
+      const progressFill = document.getElementById("progress-fill");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const btnMode = document.getElementById("btn-mode");
+      const btnFontInc = document.getElementById("btn-font-inc");
+      const btnFontDec = document.getElementById("btn-font-dec");
+      const btnTheme = document.getElementById("btn-theme");
+      const btnWake = document.getElementById("btn-wake");
+      const metaTheme = document.getElementById("meta-theme-color");
+      const toast = document.getElementById("toast");
+
+      let currentIndex = 0;
+      let focusMode = false;
+      let fontSize = Number(localStorage.getItem("script_font_size")) || 20;
+      let theme = localStorage.getItem("script_theme") || "dark";
+      let wakeLock = null;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+
+      function applyFontSize() {
+        fontSize = Math.min(30, Math.max(15, fontSize));
+        document.documentElement.style.setProperty("--font-size", fontSize + "px");
+        localStorage.setItem("script_font_size", String(fontSize));
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", theme);
+        btnTheme.textContent = theme === "dark" ? "☀️" : "🌙";
+        metaTheme.setAttribute("content", theme === "dark" ? "#0d1117" : "#f6f7f9");
+        localStorage.setItem("script_theme", theme);
+      }
+
+      function updateActive(index, scrollIntoView = false) {
+        currentIndex = Math.max(0, Math.min(cards.length - 1, index));
+        cards.forEach((c, i) => c.classList.toggle("is-current", i === currentIndex));
+        pills.forEach((p, i) => p.classList.toggle("active", i === currentIndex));
+        progressFill.style.width = ((currentIndex + 1) / cards.length) * 100 + "%";
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = currentIndex === cards.length - 1;
+
+        if (scrollIntoView) {
+          if (focusMode) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            cards[currentIndex].scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+
+      function toggleMode() {
+        focusMode = !focusMode;
+        document.body.classList.toggle("focus-mode", focusMode);
+        btnMode.textContent = focusMode ? "全部瀏覽" : "單頁專注";
+        updateActive(currentIndex, true);
+        showToast(focusMode ? "已切換：單頁專注模式（可左右滑動）" : "已切換：全部瀏覽模式");
+      }
+
+      // Pill navigation
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          updateActive(Number(pill.dataset.index), true);
+        });
+      });
+
+      btnPrev.addEventListener("click", () => updateActive(currentIndex - 1, true));
+      btnNext.addEventListener("click", () => updateActive(currentIndex + 1, true));
+      btnMode.addEventListener("click", toggleMode);
+
+      btnFontInc.addEventListener("click", () => {
+        fontSize += 2;
+        applyFontSize();
+        showToast("字體大小：" + fontSize + "px");
+      });
+
+      btnFontDec.addEventListener("click", () => {
+        fontSize -= 2;
+        applyFontSize();
+        showToast("字體大小：" + fontSize + "px");
+      });
+
+      btnTheme.addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        applyTheme();
+      });
+
+      // Screen Wake Lock
+      async function toggleWakeLock() {
+        if (!("wakeLock" in navigator)) {
+          showToast("此瀏覽器不支援螢幕常亮");
+          return;
+        }
+        try {
+          if (wakeLock) {
+            await wakeLock.release();
+            wakeLock = null;
+            btnWake.classList.remove("active");
+            showToast("已關閉螢幕常亮");
+          } else {
+            wakeLock = await navigator.wakeLock.request("screen");
+            btnWake.classList.add("active");
+            showToast("已開啟螢幕常亮");
+            wakeLock.addEventListener("release", () => {
+              wakeLock = null;
+              btnWake.classList.remove("active");
+            });
+          }
+        } catch {
+          showToast("無法啟用螢幕常亮");
+        }
+      }
+      btnWake.addEventListener("click", toggleWakeLock);
+
+      // Sync active slide while scrolling in all-slides mode
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (focusMode) return;
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible.length > 0) {
+            const idx = Number(visible[0].target.dataset.index);
+            if (idx !== currentIndex) updateActive(idx, false);
+          }
+        },
+        { rootMargin: "-20% 0px -45% 0px", threshold: [0.2, 0.5, 0.8] }
+      );
+      cards.forEach((card) => observer.observe(card));
+
+      // Swipe left/right in focus mode
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener("touchend", (e) => {
+        if (!focusMode) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && currentIndex < cards.length - 1) updateActive(currentIndex + 1, true);
+          if (dx > 0 && currentIndex > 0) updateActive(currentIndex - 1, true);
+        }
+      }, { passive: true });
+
+      // Keyboard arrows
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") updateActive(currentIndex + 1, true);
+        if (e.key === "ArrowLeft") updateActive(currentIndex - 1, true);
+      });
+
+      applyFontSize();
+      applyTheme();
+      updateActive(0, false);
+    })();
+  </script>
+</body>
+</html>
